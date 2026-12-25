@@ -8,7 +8,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     <div className="min-h-dvh bg-paper">
       <div className="mx-auto flex min-h-dvh w-full max-w-[480px] flex-col bg-surface shadow-card">
         <TopBar />
-        <div className="flex-1 px-5 py-5 text-[18px]">{children}</div>
+        <div className="flex-1 px-5 pt-5 pb-24 text-[18px]">{children}</div>
         <BottomTabBar />
       </div>
       <VerifyTakeover />

@@ -4,15 +4,17 @@ export function formatEastern(iso: string | null | undefined) {
   if (!iso) return "";
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return iso;
-  return date.toLocaleString("en-US", {
-    ...EASTERN,
-    month: "numeric",
-    day: "numeric",
-    year: "numeric",
-    hour: "numeric",
-    minute: "2-digit",
-    timeZoneName: "short",
-  });
+  return date
+    .toLocaleString("en-US", {
+      ...EASTERN,
+      month: "numeric",
+      day: "numeric",
+      year: "numeric",
+      hour: "numeric",
+      minute: "2-digit",
+      timeZoneName: "short",
+    })
+    .replace(/[\u202f\u00a0]/g, " ");
 }
 
 export function formatAgo(iso: string, now = Date.now()) {
